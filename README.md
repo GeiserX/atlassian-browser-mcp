@@ -127,15 +127,14 @@ Every tool carries a title and all four annotation hints (read-only, destructive
 - [How it works](https://github.com/GeiserX/atlassian-browser-mcp/blob/main/docs/how-it-works.md): why login and serving are separate processes, and the files
 - [Troubleshooting](https://github.com/GeiserX/atlassian-browser-mcp/blob/main/docs/troubleshooting.md): symptoms, causes, fixes, and what to put in a bug report
 
-## Support this project
+## Useful tools & discounts
 
-Some links below are referral links — using them supports this project at no extra cost to you.
+atlassian-browser-mcp runs on your own machine. More from the same author:
 
-Hosting discounts and the other offers are on [geiserx.github.io/referrals](https://geiserx.github.io/referrals/).
+- **[CashPilot](https://github.com/GeiserX/CashPilot)** — another project by the same author: a self-hosted dashboard that puts idle homelab hardware to work.
+- More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
 
-[CashPilot](https://github.com/GeiserX/CashPilot) is a self-hosted dashboard that runs passive-income apps on hardware you already have. What it earns depends on your country, ISP and hardware.
-
-A star on GitHub helps other people find the project. You can also back the work on [GitHub Sponsors](https://github.com/sponsors/geiserx) or [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
+<sub>Some links above may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>
 
 ## License
 
