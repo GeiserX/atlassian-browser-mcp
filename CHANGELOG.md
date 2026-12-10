@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.4 - 2026-12-10
+
+### Security
+
+- Requires mcp-atlassian 0.24.9 (#64). Version 1.5.3 allowed mcp-atlassian 0.24.8, so a new install could still get it. In 0.24.8, some Confluence REST calls put a caller-supplied id in the URL path without encoding it, so a crafted id can reach a different authenticated endpoint (GHSA-v86x-v63q-987r). `jira_update_issue` can move an issue into a project outside `JIRA_PROJECTS_FILTER` (GHSA-7cp7-gqfv-hg7x). Confluence Markdown with deeply nested brackets, and Jira Server/DC Markdown lists, can still take quadratic time to convert (GHSA-pxv4-r367-pv88). 0.24.9 fixes all three.
+
+### Changed
+
+- The lock moves Playwright to 1.65.3 (#57, #61).
+
 ## 1.5.3 - 2026-11-23
 
 ### Security
