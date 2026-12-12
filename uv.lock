@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11.5"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -63,7 +63,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "cryptography", specifier = ">=44.0.1" },
-    { name = "mcp-atlassian", specifier = ">=0.24.9,<1.0.0" },
+    { name = "mcp-atlassian", specifier = ">=0.24.10,<1.0.0" },
     { name = "playwright", specifier = ">=1.58.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "requests", specifier = ">=2.33.1" },
@@ -1230,7 +1230,7 @@ wheels = [
 
 [[package]]
 name = "mcp-atlassian"
-version = "0.24.9"
+version = "0.24.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -1263,9 +1263,9 @@ dependencies = [
     { name = "urllib3" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/97/bd/bec284f7a03c4cc006eb06794d12cc10fc0b811a715f3af36beefc42bfd8/mcp_atlassian-0.24.9.tar.gz", hash = "sha256:8f9c9b876dcae4bd881b319371e265d49ae8891e6ec2c225d6692438f5adcf10", size = 1356839, upload-time = "2026-12-09T03:53:01.407Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/65/d9a272f97596934e7547c5f25de78c227577b6383114d23488b11c2c12c1/mcp_atlassian-0.24.10.tar.gz", hash = "sha256:17f94125780a571226e653ca8b6f17322dd94042f75dc3ef375d89b15f145f51", size = 1390142, upload-time = "2026-12-10T00:27:22.067Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8d/35/e719b5031fb27c337305c48637447beafba6c796ec2f8487541d463adbc2/mcp_atlassian-0.24.9-py3-none-any.whl", hash = "sha256:72d5ffdfa4ace8c4fb6dbfcbb6eb44d3c0991f4cc34fecdaf1e97b01baaf387c", size = 527864, upload-time = "2026-12-09T03:53:00.152Z" },
+    { url = "https://files.pythonhosted.org/packages/be/70/b2b21eae31a057e9e15d5e9a75a7ba186082ecb1614d3363608da736459e/mcp_atlassian-0.24.10-py3-none-any.whl", hash = "sha256:23f5c2a08c34461e611a8b72a1471bd3eeadc57076e0376565d64545862fe536", size = 539948, upload-time = "2026-12-10T00:27:20.836Z" },
 ]
 
 [[package]]

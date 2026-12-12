@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Requires mcp-atlassian 0.24.10 (#66). Jira attachment downloads that get Jira's login page now fail with an authentication error instead of saving the login page as the file. On Jira Cloud the REST content endpoint is tried first. `jira_create_issue` fails when the assignee cannot be resolved, instead of creating the issue unassigned. `jira_add_comment` with `public: false` posts an internal note on an issue that is not a JSM request, and projects in `JIRA_INTERNAL_ONLY_PROJECTS` make every such comment internal. Uploaded Jira attachments get a MIME type and report their id. `jira_download_attachments` can return text attachments as text with `decode_text: true`. File tools stay confined to the files folder.
+
 ## 1.5.4 - 2026-12-10
 
 ### Security

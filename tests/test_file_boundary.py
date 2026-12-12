@@ -58,25 +58,42 @@ def files(home, monkeypatch):
 
 
 class _Fake:
-    """Stands in for a fetcher; records every upload and download that runs."""
+    """Stands in for a fetcher; records every upload and download that runs.
 
-    def __init__(self):
+    Jira downloads go through upstream's real ``_open_attachment`` (0.24.10),
+    which follows redirects and falls back to the REST content endpoint, so
+    those paths run too. ``routes`` maps a URL to the response it gets; any
+    other URL answers 200 with ``b"data"``.
+    """
+
+    _open_attachment = JiraAttachments._open_attachment
+    _session_get = JiraAttachments._session_get
+    _redirect_hook = JiraAttachments._redirect_hook
+    _own_origins = JiraAttachments._own_origins
+    _via_rest = JiraAttachments._via_rest
+
+    def __init__(self, routes=None):
         self.calls: list[str] = []
+        self.routes = routes or {}
+        self.config = SimpleNamespace(url="https://jira.example.com", is_cloud=True)
         session = SimpleNamespace(get=self._get)
-        self.jira = SimpleNamespace(_session=session, add_attachment_object=self._add)
+        self.jira = SimpleNamespace(_session=session, url=self.config.url)
         self.confluence = SimpleNamespace(_session=session)
 
     def _get(self, url, **_kw):
         self.calls.append(url)
+        status, headers, body = self.routes.get(url, (200, {"Content-Type": "text/plain"}, b"data"))
         return SimpleNamespace(
+            status_code=status,
+            headers=headers,
             raise_for_status=lambda: None,
-            iter_content=lambda chunk_size: [b"data"],
+            iter_content=lambda chunk_size: [body],
             close=lambda: None,  # upstream closes the response since 0.24.4
         )
 
-    def _add(self, _key, file):
+    def _post_attachment(self, _key, _filename, file):
         self.calls.append(file.name)
-        return {"id": "1"}
+        return [{"id": "1"}]
 
     def _ensure_same_origin(self, _url):
         pass
@@ -136,6 +153,22 @@ def test_download_target_is_confined(files, home, mixin, caplog):
     # working-directory root does not fire, because the folder is not the cwd.
     assert mixin.download_attachment(fake, URL, "a.txt") is True
     assert (files / "a.txt").read_bytes() == b"data"
+
+
+def test_download_via_login_redirect_and_rest_fallback_is_confined(files, home, caplog):
+    """A login redirect sends 0.24.10 to the REST content endpoint; the target stays confined."""
+    rest = "https://jira.example.com/rest/api/3/attachment/content/1?redirect=false"
+    login = (302, {"Location": "/login.jsp?os_destination=x"}, b"")
+    fake = _Fake({URL: login, rest: (200, {"Content-Type": "text/plain"}, b"via rest")})
+    for target in (str(home / "evil.txt"), "../../evil.txt", "out/evil.txt"):
+        caplog.clear()
+        assert JiraAttachments.download_attachment(fake, URL, target) is False, target
+        assert "resolves outside" in caplog.text, target
+    assert not (home / "evil.txt").exists()
+    assert fake.calls == []
+    assert JiraAttachments.download_attachment(fake, URL, "a.txt") is True
+    assert fake.calls == [URL, rest]
+    assert (files / "a.txt").read_bytes() == b"via rest"
 
 
 def test_operator_folder_is_honoured(home, tmp_path, monkeypatch):
