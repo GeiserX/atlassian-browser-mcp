@@ -1,10 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.5.5 - 2026-12-13
 
 ### Changed
 
-- Requires mcp-atlassian 0.24.10 (#66). Jira attachment downloads that get Jira's login page now fail with an authentication error instead of saving the login page as the file. On Jira Cloud the REST content endpoint is tried first. `jira_create_issue` fails when the assignee cannot be resolved, instead of creating the issue unassigned. `jira_add_comment` with `public: false` posts an internal note on an issue that is not a JSM request, and projects in `JIRA_INTERNAL_ONLY_PROJECTS` make every such comment internal. Uploaded Jira attachments get a MIME type and report their id. `jira_download_attachments` can return text attachments as text with `decode_text: true`. File tools stay confined to the files folder.
+- Requires mcp-atlassian 0.24.10 (#67). You will notice these changes from it:
+  - A Jira attachment download that gets Jira's login page now fails with an authentication error. Before, the server saved the login page as the file. Jira Cloud now tries the REST content endpoint first. On Jira Server/DC, a personal access token still cannot download from `/secure/attachment`.
+  - `jira_create_issue` fails when it cannot resolve the assignee. Before, it created the issue unassigned.
+  - `jira_add_comment` with `public: false` posts an internal comment on any issue. On a JSM customer request it is an internal note. On another issue it is an ordinary comment that carries the `sd.public.comment` internal property, so it stays internal if the issue later becomes a request. In a project listed in `JIRA_INTERNAL_ONLY_PROJECTS`, the server refuses `public: true` on every issue. On a request it also refuses a comment without `public`. On another issue it marks such a comment internal.
+  - Jira attachment uploads send a MIME type and return the id of the new attachment.
+  - `jira_download_attachments` returns text attachments as text when you pass `decode_text: true`.
+- File tools stay confined to the files folder. The boundary tests now check this against the reworked attachment code of 0.24.10 (#67).
 
 ## 1.5.4 - 2026-12-10
 
