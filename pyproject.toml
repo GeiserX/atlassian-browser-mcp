@@ -20,6 +20,8 @@ classifiers = [
 ]
 dependencies = [
     "mcp-atlassian>=0.24.10,<1.0.0",
+    # mcp-atlassian allows any 0.6.x. 0.6.7 is the first without orjson, which has unpatched memory bugs.
+    "markdown-to-confluence>=0.6.7",
     "playwright>=1.58.0",
     "requests>=2.33.1",
     # 44.0.1 carries the fixes for CVE-2024-26130 and the bundled-OpenSSL
