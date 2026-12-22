@@ -4,7 +4,7 @@
 
 ### Security
 
-- Requires markdown-to-confluence 0.6.7, the first release that does not use orjson. Every orjson release up to 3.13.0, the newest, has memory bugs with no fix available (GHSA-x24x-6cph-g679, GHSA-gxwc-9pfr-x84p, GHSA-8w9h-qcf8-jg86, GHSA-xx49-6mph-j9xm). Version 1.5.5 allowed older markdown-to-confluence releases, so an install could still get orjson. New installs no longer include it.
+- Requires markdown-to-confluence 0.6.7, the first release that does not use orjson. orjson 3.13.0, the newest release, has four security bugs with no fix available, three of them memory bugs (GHSA-x24x-6cph-g679, GHSA-gxwc-9pfr-x84p, GHSA-8w9h-qcf8-jg86, GHSA-xx49-6mph-j9xm). Every release since 2.0.10 has at least one of the four. Version 1.5.5 allowed older markdown-to-confluence releases, so an install could still get orjson. New installs no longer include it.
 
 ## 1.5.5 - 2026-12-13
 
