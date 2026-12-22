@@ -46,7 +46,7 @@ wheels = [
 
 [[package]]
 name = "atlassian-browser-mcp"
-version = "1.5.5"
+version = "1.5.6"
 source = { editable = "." }
 dependencies = [
     { name = "cryptography" },
