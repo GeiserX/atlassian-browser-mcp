@@ -7,8 +7,12 @@
 - Requires mcp-atlassian 0.24.11 (#77). You will notice these changes from it:
   - Jira and Confluence content keeps its formatting in more cases. Links with parentheses, underscores or plus signs are stored complete. Tables keep empty cells and escaped pipes. Strikethrough, task checkboxes and code blocks come back as they were written.
   - A Confluence attachment image keeps its alt text, and the space between adjacent bold and italic text stays.
-  - Confluence Cloud pages, comments and spaces now go through REST v2, because Atlassian removed the v1 endpoints. `is_minor_edit` on `confluence_update_page` is ignored there, with a warning. Confluence Server/DC stays on v1.
+  - Confluence Server/DC stays on REST v1. Confluence Cloud, which this server is not designed for, now uses REST v2 for pages, comments and spaces. `is_minor_edit` on `confluence_update_page` is ignored there, with a warning.
   - On Confluence Cloud, `confluence_update_page` reports success when the write went through, also when the read after it fails. Before, it reported an error, and a retry wrote the page again.
+
+### Known limitations
+
+- On Confluence Cloud, the page tools no longer open blog posts. mcp-atlassian 0.24.11 looks up every id as a page, so the id of a blog post gets a 404 error. Blog posts on Confluence Server/DC are not affected.
 
 ## 1.5.6 - 2026-12-22
 
