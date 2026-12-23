@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atlassian-browser-mcp"
-version = "1.5.6"
+version = "1.5.7"
 description = "Browser-backed MCP server wrapping upstream mcp-atlassian with Playwright SSO auth"
 readme = "README.md"
 requires-python = ">=3.11.5"
@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries",
 ]
 dependencies = [
-    "mcp-atlassian>=0.24.10,<1.0.0",
+    "mcp-atlassian>=0.24.11,<1.0.0",
     # mcp-atlassian allows any 0.6.x. 0.6.7 is the first without orjson, which has unpatched memory bugs.
     "markdown-to-confluence>=0.6.7",
     "playwright>=1.58.0",
