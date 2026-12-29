@@ -83,6 +83,7 @@ from mcp_atlassian.jira.constants import DEFAULT_READ_JIRA_FIELDS  # noqa: E402
 from mcp_atlassian.jira.forms_api import FormsApiMixin  # noqa: E402
 from mcp_atlassian.jira.forms_common import handle_forms_http_error  # noqa: E402
 from mcp_atlassian.jira.users import UsersMixin  # noqa: E402
+from mcp_atlassian.servers import compact  # noqa: E402
 from mcp_atlassian.servers.confluence import confluence_mcp  # noqa: E402
 from mcp_atlassian.servers.jira import jira_mcp  # noqa: E402
 from mcp_atlassian.servers.main import main_mcp  # noqa: E402
@@ -701,6 +702,11 @@ async def atlassian_login(
         ),
     )
 
+
+# With TOOL_LIST_PROFILE=compact, upstream lists only its pinned tools and its
+# search finds only tools with a toolset tag. The sign-in tools have none, so
+# without this no client would ever see them.
+compact.PINNED |= {"atlassian_auth_status", "atlassian_login"}
 
 _set_server_identity()
 _polish_upstream_tools()

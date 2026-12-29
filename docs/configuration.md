@@ -1,6 +1,6 @@
 # Configuration
 
-All settings are environment variables. The CLI and the server read the same ones, except the last five rows (`MCP_ATLASSIAN_FILES_DIR`, `TOOLSETS`, `READ_ONLY_MODE`, `ENABLED_TOOLS`, `FASTMCP_TRANSPORT`), which only the server uses.
+All settings are environment variables. The CLI and the server read the same ones, except the last six rows (`MCP_ATLASSIAN_FILES_DIR`, `TOOLSETS`, `READ_ONLY_MODE`, `ENABLED_TOOLS`, `TOOL_LIST_PROFILE`, `FASTMCP_TRANSPORT`), which only the server uses.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -24,7 +24,8 @@ All settings are environment variables. The CLI and the server read the same one
 | `MCP_ATLASSIAN_FILES_DIR` | `~/.atlassian-browser-mcp/files` | The only folder file tools read from: Confluence `content_file` and attachment uploads. Relative paths resolve inside it. The default folder is created with mode 0700. The server refuses to start when this is a filesystem root or contains your home directory. Set it to your workspace folder to upload files from there. It must hold only files you are willing to publish: never this server's checkout or its cookie jars (`.atlassian-browser-*`) |
 | `TOOLSETS` | `all` | Which upstream toolsets to enable (`all`, `default` for upstream's six core sets, or a comma-separated list) |
 | `READ_ONLY_MODE` | `false` | Upstream switch: `true` hides every write tool (create, update, delete, transition, upload, restrictions) at listing and at call time |
-| `ENABLED_TOOLS` | _(all)_ | Upstream switch: comma-separated allow-list of tool names, e.g. `jira_get_issue,jira_search` |
+| `ENABLED_TOOLS` | _(all)_ | Upstream switch: comma-separated allow-list of tool names, e.g. `jira_get_issue,jira_search`. Allowing `jira_edit_comment` also allows deleting comments, and allowing `jira_update_issue` also allows deleting attachments |
+| `TOOL_LIST_PROFILE` | _(all tools)_ | Upstream switch: `compact` lists about 30 tools, the two sign-in tools among them. `search_tools` finds the others, and `run_read_tool` and `run_write_tool` run them |
 | `FASTMCP_TRANSPORT` | `stdio` | Only `stdio` is accepted; the server refuses to start otherwise, because it acts with the local user's browser session |
 
 Upstream's network settings apply to the cookie session too, because the server lets upstream build each client and only adds the cookies afterwards: `JIRA_SSL_VERIFY` / `CONFLUENCE_SSL_VERIFY`, the `*_HTTP_PROXY`, `*_HTTPS_PROXY`, `*_NO_PROXY` and `*_SOCKS_PROXY` variables, `*_CUSTOM_HEADERS`, `MCP_ALLOWED_URL_DOMAINS`, and the opt-in `ATLASSIAN_RETRY_TOTAL`, `ATLASSIAN_MAX_CONCURRENT_REQUESTS`, `ATLASSIAN_REQUESTS_PER_SECOND` and `ATLASSIAN_CIRCUIT_BREAKER_THRESHOLD`. See upstream's documentation: https://github.com/sooperset/mcp-atlassian
