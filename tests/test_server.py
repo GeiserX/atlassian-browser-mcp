@@ -94,6 +94,26 @@ def test_wrapper_tools_are_listed_first_with_output_schemas():
     assert set(login.inputSchema["properties"]) == {"target"}
 
 
+def test_compact_tool_list_keeps_the_sign_in_tools(monkeypatch):
+    monkeypatch.setenv("JIRA_URL", "https://jira.example.com")
+    monkeypatch.setenv("JIRA_PERSONAL_TOKEN", "BROWSER_SESSION")
+    monkeypatch.setenv("TOOL_LIST_PROFILE", "compact")
+    _init, tools = _list()
+    names = [t.name for t in tools]
+    assert "search_tools" in names and "jira_delete_issue" not in names
+    assert names[:2] == ["atlassian_auth_status", "atlassian_login"]
+
+
+def test_tools_that_can_delete_are_marked_destructive():
+    """Since 0.25.2 these two can delete comments and attachments."""
+    _init, tools = _list()
+    by_name = {t.name: t for t in tools}
+    assert "delete_attachments" in by_name["jira_update_issue"].inputSchema["properties"]
+    assert "action" in by_name["jira_edit_comment"].inputSchema["properties"]
+    assert by_name["jira_update_issue"].annotations.destructiveHint is True
+    assert by_name["jira_edit_comment"].annotations.destructiveHint is True
+
+
 def test_tool_list_is_identical_across_hash_seeds():
     """Upstream's default Jira field list comes from a set; it must not reorder."""
     script = (

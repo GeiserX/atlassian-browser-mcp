@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.6.0 - 2026-12-29
+
+### Before you upgrade
+
+- Two Jira tools can now delete. `jira_edit_comment` deletes a comment with `action: "delete"`, and `jira_update_issue` deletes attachments with `delete_attachments`. If you allow these tools in `ENABLED_TOOLS` or in your client, that permission now covers deleting too. `READ_ONLY_MODE=true` still blocks both.
+- `jira_add_worklog` uses the working hours of your Jira site. `1d` is eight hours on a site with an eight-hour day. Before, it was always 24 hours. Text that Jira cannot read is now an error.
+- `jira_update_issue` refuses fields it cannot set and lists them under `operations_failed`. Read `operations_performed` before you retry, because a comment or worklog may already be saved.
+- `jira_batch_create_issues` checks every row before it sends anything to Jira. When a required field is missing or an assignee cannot be resolved, it creates nothing. Jira can still reject a row after that check. The other rows are then created, and the result reports success without the rejected row. Check in Jira which issues exist before you retry, because a created issue is also missing from the result when reading it back fails.
+- A cascading select field with a child option returns an object with `value` and `child`. Before, it returned only the parent's text.
+- `SOCKS_PROXY`, `JIRA_SOCKS_PROXY` and `CONFLUENCE_SOCKS_PROXY` now take effect. Remove a value you no longer want.
+- The server exits with an error when no service has usable credentials, for example with `ATLASSIAN_BROWSER_AUTH_ENABLED=false` and no token, or with only an `atlassian.net` URL and a browser session. Before, it started with only the two sign-in tools.
+
+### Changed
+
+- Requires mcp-atlassian 0.25.2 (#79). Its release notes list every change: https://github.com/sooperset/mcp-atlassian/releases
+
+### Added
+
+- `TOOL_LIST_PROFILE=compact` shortens the tool list to about 30 tools, and `search_tools` finds the others. `atlassian_auth_status` and `atlassian_login` stay on the short list. The full list stays the default.
+
 ## 1.5.7 - 2026-12-23
 
 ### Changed
